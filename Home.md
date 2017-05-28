@@ -4,3 +4,13 @@ An Example my favourite Xpath Location strategy
 
 
 **//a[contains(text(),"ServiceNow")]/../following-sibling::td[4]/a/img**
+
+
+
+Getting root password for mysql on RHEL on AWS linux
+Done on RHEL: AWS 
+
+"https://dev.mysql.com/get/mysql57-community-release-el7-11.noarch.rpm"
+yum install mysql-community-server
+grep grep 'temporary password' /var/log/mysqld.log
+mysql -u root -p 
