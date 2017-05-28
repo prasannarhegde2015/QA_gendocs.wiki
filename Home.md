@@ -18,5 +18,5 @@ mysql -u root -p
 
 Took me 8hrs to fix permission problen om RHEL AWS
 Fix was : 
- chcon -Rv --type=httpd_sys_content_t /var/www/html/blog/
+` chcon -Rv --type=httpd_sys_content_t /var/www/html/blog/`
 
