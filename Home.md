@@ -21,4 +21,4 @@ Fix was :
 ` chcon -Rv --type=httpd_sys_content_t /var/www/html/blog/`
 
 AWS: wordpress
-http://ec2-52-66-158-171.ap-south-1.compute.amazonaws.com/blog/index.php/2017/05/28/using-amazon-web-service/
+http://ec2-13-126-51-222.ap-south-1.compute.amazonaws.com:8080
