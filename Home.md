@@ -21,7 +21,7 @@ Fix was :
 ` chcon -Rv --type=httpd_sys_content_t /var/www/html/blog/`
 
 AWS: wordpress
-http://13.126.109.72
+http://13.126.109.72/home
 
 ==================================================================================================================
 WordPress Problem Statement : 
