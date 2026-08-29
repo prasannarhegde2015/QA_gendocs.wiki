@@ -1,47 +1,114 @@
-Welcome to the QA_gendocs wiki!
+Git commands    quick reference
 
-An Example my favourite Xpath Location strategy
+Here’s a practical **day‑to‑day Git command cheat sheet** with usage context. These are the ones you’ll reach for constantly when working with branches, remotes, and merges:
 
+---
 
-**//a[contains(text(),"ServiceNow")]/../following-sibling::td[4]/a/img**
+## 🌱 Branch Management
+- **Create a new branch and switch to it**
+  ```bash
+  git checkout -b feature_branch
+  ```
+  *(Shortcut: `git switch -c feature_branch`)*
 
+- **Rename a branch**
+  ```bash
+  git branch -m old_branch_name new_branch_name
+  ```
 
+- **List all branches**
+  ```bash
+  git branch
+  ```
 
-Getting root password for mysql on RHEL on AWS linux
-Done on RHEL: AWS 
+---
 
-"https://dev.mysql.com/get/mysql57-community-release-el7-11.noarch.rpm"
-yum install mysql-community-server
-grep grep 'temporary password' /var/log/mysqld.log
-mysql -u root -p 
+## 📤 Pushing Code
+- **Push a new branch to remote and set upstream**
+  ```bash
+  git push -u origin feature_branch
+  ```
+  *(After this, just `git push` is enough.)*
 
+- **Push changes to current branch**
+  ```bash
+  git push
+  ```
 
-Took me 8hrs to fix permission problen om RHEL AWS
-Fix was : 
-` chcon -Rv --type=httpd_sys_content_t /var/www/html/blog/`
+---
 
-AWS: wordpress
-http://13.126.109.72/home
+## 🔄 Merging & Rebasing
+- **Merge `main` into your feature branch**
+  ```bash
+  git checkout feature_branch
+  git merge main
+  ```
 
-==================================================================================================================
-WordPress Problem Statement : 
-after stopping and restarting the micro instance (in an effort to minimize the charges), I was given a new Public DNS address. 
-I restarted the httpd and mysqld services. When I tried to access my admin backend with this new URL, 
-I kept getting redirected to the previous Public DNS which no longer exists...
-==================================================================================================================
-Reason :
-WP-Admin will redirect to the siteurl option set in the wp_options table
-appears like an issue why should it store site_url
-==================================================================================================================
-Workaround:
-Fire below 4 queries in MySQL console to update to nee address:
-UPDATE wp_options SET option_value = replace(option_value, 'http://www.old-domain.com', 'http://www.new-domain.com') WHERE option_name = 'home' OR option_name = 'siteurl';
+- **Rebase feature branch onto `main` (linear history)**
+  ```bash
+  git checkout feature_branch
+  git rebase main
+  ```
 
-UPDATE wp_posts SET guid = replace(guid, 'http://www.old-domain.com','http://www.new-domain.com');
+---
 
-UPDATE wp_posts SET post_content = replace(post_content, 'http://www.old-domain.com', 'http://www.new-domain.com');
+## 🌐 Remote Management
+- **Show remote repositories**
+  ```bash
+  git remote -v
+  ```
 
-UPDATE wp_postmeta SET meta_value = replace(meta_value,'http://www.oldurl','http://www.newurl');
-restart httpd ,mysqld opn browser in incogniot or  new store
+- **Add a remote**
+  ```bash
+  git remote add origin <repo-url>
+  ```
 
-details:https://stackoverflow.com/questions/17709721/wordpress-admin-redirects-to-previous-ec2-public-dns
+- **Remove a remote**
+  ```bash
+  git remote remove origin
+  ```
+
+- **Show detailed info about a remote**
+  ```bash
+  git remote show origin
+  ```
+
+---
+
+## 📜 Commit & Log
+- **Stage and commit changes**
+  ```bash
+  git add .
+  git commit -m "Meaningful commit message"
+  ```
+
+- **View commit history**
+  ```bash
+  git log --oneline --graph --decorate
+  ```
+
+---
+
+## 🧹 Syncing with Remote
+- **Fetch latest changes without merging**
+  ```bash
+  git fetch origin
+  ```
+
+- **Pull changes (fetch + merge)**
+  ```bash
+  git pull
+  ```
+
+---
+
+## 🚀 Everyday Workflow Example
+1. Create branch: `git checkout -b feature_branch`  
+2. Work & commit: `git add. && git commit -m "Add new feature"`  
+3. Merge main: `git merge main`  
+4. Push branch: `git push -u origin feature_branch`  
+5. Verify remote: `git remote -v`  
+
+---
+
+ merging, pushing, reviewing*? That way you’ll have a structured reference instead of just a list.
